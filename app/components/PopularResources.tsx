@@ -48,7 +48,7 @@ const DEFAULT_RESOURCES: ResourceItem[] = [
 
 export default function PopularResources({
   heading = "Popular Resources",
-  subheading = "Quickly find what you’re looking for",
+  subheading = "Quickly find what you are looking for",
   resources = DEFAULT_RESOURCES,
   imageUrl = "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80",
   imageAlt = "City skyline at dusk",
