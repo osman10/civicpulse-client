@@ -1,14 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Navigation, Thumbs } from "swiper/modules";
-import type { Swiper as SwiperInstance } from "swiper";
+import { Navigation } from "swiper/modules";
 
 import "swiper/css";
-import "swiper/css/free-mode";
 import "swiper/css/navigation";
-import "swiper/css/thumbs";
 
 export interface SlideData {
   id: number;
@@ -67,7 +64,7 @@ export default function FullWidthThumbsSlider({
   slides = DEFAULT_SLIDES,
   onExplore,
 }: FullWidthThumbsSliderProps) {
-  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperInstance | null>(null);
+  const visibleSlides = slides.slice(0, 3);
 
   const handleSlideAction = (slide: SlideData) => {
     if (onExplore) {
@@ -81,39 +78,26 @@ export default function FullWidthThumbsSlider({
 
   return (
     <section className="w-full bg-black text-white">
-      {/* Main Full-Width Slider */}
+      {/* Full-Width 3-Slide Slider */}
       <div className="relative w-full">
         <Swiper
           style={swiperCssVars}
-          loop={true}
-          spaceBetween={12}
+          loop={visibleSlides.length > 1}
           slidesPerView={1}
-          breakpoints={{
-            640: {
-              slidesPerView: 2,
-              spaceBetween: 14,
-            },
-            1024: {
-              slidesPerView: 3,
-              spaceBetween: 16,
-            },
-          }}
+          spaceBetween={0}
           navigation={{
             prevEl: ".custom-swiper-prev",
             nextEl: ".custom-swiper-next",
           }}
-          thumbs={{
-            swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
-          }}
-          modules={[FreeMode, Navigation, Thumbs]}
+          modules={[Navigation]}
           className="h-[420px] w-full sm:h-[560px] lg:h-[700px]"
         >
-          {slides.map((slide) => (
+          {visibleSlides.map((slide) => (
             <SwiperSlide
               key={slide.id}
               className="relative h-full w-full overflow-hidden bg-neutral-900"
             >
-              {/* Slide Background Image */}
+              {/* Full-Bleed Background Image */}
               <div
                 role="img"
                 aria-label={slide.alt}
@@ -128,7 +112,7 @@ export default function FullWidthThumbsSlider({
               <div className="relative z-10 flex h-full flex-col justify-center px-6 py-12 md:px-14">
                 <div className="container mx-auto">
                   <div className="max-w-[500px]">
-                    <h2 className="text-4xl font-bold tracking-tight text-white sm:text-8xl lg:text-10xl">
+                    <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
                       {slide.heading}
                     </h2>
 
@@ -156,7 +140,7 @@ export default function FullWidthThumbsSlider({
         <button
           type="button"
           aria-label="Previous slide"
-          className="custom-swiper-prev absolute bottom-3 left-0 z-20 flex h-11 w-12 items-center justify-center rounded-r-sm bg-dark-red text-white shadow-md transition duration-200 hover:bg-dark-green active:scale-95 md:top-1/2 md:bottom-auto md:h-16 md:w-12 md:-translate-y-1/2 lg:h-20 lg:w-14"
+          className="custom-swiper-prev absolute bottom-3 left-0 z-20 flex h-11 w-12 items-center justify-center rounded-r-sm bg-dark-red text-white shadow-md transition duration-200 hover:bg-[#14532d] active:scale-95 md:top-1/2 md:bottom-auto md:h-16 md:w-12 md:-translate-y-1/2 lg:h-20 lg:w-14"
         >
           <svg
             className="h-5 w-5 md:h-6 md:w-6 lg:h-7 lg:w-7"
@@ -177,7 +161,7 @@ export default function FullWidthThumbsSlider({
         <button
           type="button"
           aria-label="Next slide"
-          className="custom-swiper-next absolute right-0 bottom-3 z-20 flex h-11 w-12 items-center justify-center rounded-l-sm bg-dark-red text-white shadow-md transition duration-200 hover:bg-dark-green active:scale-95 md:top-1/2 md:bottom-auto md:h-16 md:w-12 md:-translate-y-1/2 lg:h-20 lg:w-14"
+          className="custom-swiper-next absolute right-0 bottom-3 z-20 flex h-11 w-12 items-center justify-center rounded-l-sm bg-dark-red text-white shadow-md transition duration-200 hover:bg-[#14532d] active:scale-95 md:top-1/2 md:bottom-auto md:h-16 md:w-12 md:-translate-y-1/2 lg:h-20 lg:w-14"
         >
           <svg
             className="h-5 w-5 md:h-6 md:w-6 lg:h-7 lg:w-7"
