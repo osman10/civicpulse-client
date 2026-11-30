@@ -10,7 +10,13 @@
   .section {
     @apply container mx-auto p-2 w-full;
   }
-
 }
 
 
+
+/* swiper slider */
+.thumbs-gallery .swiper-slide-thumb-active {
+  opacity: 1;
+  outline: 2px solid #fdba74;
+  outline-offset: -2px;
+}

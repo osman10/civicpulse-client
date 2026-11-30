@@ -64,8 +64,8 @@ const Nav = () => {
                 aria-current={isActive ? "page" : undefined}
                 className={`relative flex h-full items-center text-base font-medium transition after:absolute after:-bottom-px after:left-0 after:h-1 after:w-full after:origin-left after:transition-transform after:duration-200 lg:text-lg ${
                   isActive
-                    ? "text-orange-300 after:scale-x-100 after:bg-orange-300"
-                    : "text-white/85 after:scale-x-0 after:bg-orange-300 hover:text-orange-300 hover:after:scale-x-100"
+                    ? "text-dark-red after:scale-x-100 after:bg-dark-red"
+                    : "text-white/85 after:scale-x-0 after:bg-dark-red hover:text-dark-red hover:after:scale-x-100"
                 }`}
               >
                 {link.label}
@@ -80,7 +80,7 @@ const Nav = () => {
           onClick={() => setMenuOpen((prev: boolean) => !prev)}
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-md bg-pink-500 p-2 text-white transition hover:bg-pink-600 md:hidden"
+          className="inline-flex items-center justify-center rounded-md bg-dark-green p-2 text-white transition hover:bg-dark-green md:hidden"
         >
           {menuOpen ? (
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
@@ -94,9 +94,9 @@ const Nav = () => {
         </button>
       </div>
 
-      {/* Mobile Drawer: pink bg, hidden at md and above */}
+      {/* Mobile Drawer: green bg, hidden at md and above */}
       {menuOpen && (
-        <nav aria-label="Mobile" className="border-t border-pink-400/40 bg-pink-500 px-4 py-3 text-white md:hidden">
+        <nav aria-label="Mobile" className="border-t border-pink-400/40 bg-dark-green px-4 py-3 text-white md:hidden">
           <ul className="container mx-auto flex flex-col space-y-2">
             {navLinks.map((link) => {
               const isActive = activeHref === link.href;
@@ -106,10 +106,10 @@ const Nav = () => {
                     href={link.href}
                     onClick={handleSelect(link.href)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-block rounded-md px-3 py-2 text-base font-medium transition hover:bg-pink-600 hover:text-orange-200 ${
+                    className={`inline-block rounded-md px-3 py-2 text-base font-medium transition hover:bg-dark-red hover:text-dark-red ${
                       isActive
-                        ? "text-orange-200 underline decoration-orange-200 decoration-[3px] underline-offset-4"
-                        : "text-white hover:underline hover:decoration-orange-200 hover:decoration-[3px] hover:underline-offset-4"
+                        ? "text-dark-red underline decoration-dark-red decoration-[3px] underline-offset-4"
+                        : "text-white hover:underline hover:decoration-dark-red hover:decoration-[3px] hover:underline-offset-4"
                     }`}
                   >
                     {link.label}
