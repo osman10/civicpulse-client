@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState } from "react";
 import {
   FiGrid,
@@ -47,12 +48,14 @@ export default function DashboardShell({
 
       <div className="flex flex-1">
         <aside
-          className={`fixed inset-y-0 left-0 z-40 w-64 transform bg-[#102454] text-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 w-64 transform bg-dark-green text-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-            <span className="text-lg font-bold tracking-tight">EGovt Portal</span>
+            <Link href="/" className="text-lg font-bold tracking-tight">
+              CivicPulse
+            </Link>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
@@ -71,7 +74,7 @@ export default function DashboardShell({
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   item.active
-                    ? "bg-[#e03a2f] text-white"
+                    ? "bg-white/10 text-white"
                     : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
